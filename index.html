@@ -1,88 +1,29 @@
 <!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Zolderverbouwing</title>
-  <style>
-    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#14223d;background:#f5f7fb}
-    *{box-sizing:border-box}body{margin:0;font-size:16px}button,input,textarea{font:inherit}button{cursor:pointer}
-    .hidden{display:none!important}
-    .sticky{position:sticky;top:0;z-index:5;background:white;box-shadow:0 3px 14px #18274414;padding:12px max(12px,calc((100vw - 920px)/2))}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    h1{font-size:22px;margin:0 0 8px}.summary{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-    .totals{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.total{font-size:25px;font-weight:800;white-space:nowrap}
-    .muted{color:#66738b;font-size:13px}.contractor-note-trigger{border:0;background:none;color:#53647e;font-size:14px;padding:3px 0;text-align:left}
-    .contractor-note-trigger span{color:#087bff;margin-left:3px}
-    .wrap{max-width:920px;margin:16px auto;padding:0 12px}
-    .bulk{display:flex;gap:8px;max-width:920px;margin:12px auto 4px;padding:0 12px;align-items:center}
-    .bulk button,.smallbtn,.upload{border:1px solid #cdd8e8;background:#fff;color:#173759;border-radius:7px;padding:8px 11px;font-size:13px}
-    .bulk button:first-child{background:#087bff;color:white;border-color:#087bff}
-    .bulk .icon-reset{width:34px;height:34px;padding:5px;display:inline-flex;align-items:center;justify-content:center}
-    .icon-reset svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .category-section{margin-top:38px}.category-section:first-child{margin-top:16px}.category{font-size:18px;margin:0 0 12px}
-    .category-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-bottom:1px solid #dce3ed;background:transparent;color:#14223d;font:inherit;font-weight:750;padding:10px 2px 13px}
-    .category-toggle:focus-visible{outline:2px solid #087bff;outline-offset:3px}.category-items{padding-top:2px}
-    .item{background:white;border:1px solid #e4e9f2;border-radius:9px;padding:10px 12px;margin:11px 0}
-    .item.item-aannemer{background:#edf5ff;border-color:#d6e8ff}.item.item-zelf{background:#fff0f7;border-color:#f9dbe9}.item.item-niet{background:#f0f1f3;border-color:#e0e3e8}
-    .itemhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.title{font-size:15px;font-weight:700;min-width:0}
-    .choices{display:flex;border:1px solid #d7dfeb;border-radius:8px;overflow:hidden;flex-shrink:0}
-    .choices button{background:white;border:0;color:#26344b;padding:10px 8px;font-size:12px;white-space:nowrap}
-    .choices button+button{border-left:1px solid #d7dfeb}.choices .aannemer{background:#087bff;color:white}.choices .zelf{background:#f6a0c6;color:#42203b}.choices .niet{background:#7d8796;color:white}
-    .subrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:13px}
-    .prices{display:flex;gap:14px;flex-wrap:wrap}.prices b{font-size:14px}.detailsbtn{border:0;background:none;color:#2e4d75;padding:4px;font-size:13px}
-    .scope{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f0f5fc;border-radius:7px;padding:10px;margin-top:9px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-    .scope strong{display:block;margin-bottom:4px}.actions{display:flex;justify-content:flex-end;margin:20px 0}.status{font-size:13px;margin:6px 0;color:#49617d}
-    #login{max-width:420px;margin:65px auto;padding:24px;background:white;border-radius:12px}
-    #login input{width:100%;padding:12px;margin:12px 0;border:1px solid #cbd5e1;border-radius:7px}
-    .note-overlay{position:fixed;inset:0;z-index:1000;background:rgba(13,25,45,.58);display:flex;align-items:center;justify-content:center;padding:16px}
-    .contractor-note-panel{width:min(100%,560px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border:1px solid #cdd8e8;border-radius:10px;box-shadow:0 16px 50px #0d192d55;padding:20px}
-    .contractor-note-head,.contractor-note-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .contractor-note-head button{border:0;background:none;font-size:19px}
-    #contractor-note-text{width:100%;min-height:150px;margin:12px 0;padding:10px;border:1px solid #bfcbdc;border-radius:7px;resize:vertical}
-    .contractor-note-actions button{background:#087bff;border:0;color:#fff;padding:9px 15px;border-radius:7px}
-    #contractor-note-status{font-size:12px;color:#56657d}body.note-modal-open{overflow:hidden}
-    @media(max-width:470px){.sticky{padding:10px 12px}.top{display:block}.total{font-size:23px}.title{font-size:14px;max-width:42%}.choices button{font-size:10px;padding:9px 5px}.prices,.detailsbtn{font-size:12px}.scope{font-size:13px;gap:8px}.item{padding:9px 8px}}
-  </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
-  <script src="config.js?v=10" defer></script>
-  <script src="app.js?v=10" defer></script>
-  <script src="notes-fix.js?v=10" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zolderverbouwing</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14223d;background:#f5f7fb}*{box-sizing:border-box}body{margin:0;font-size:16px}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.sticky{position:sticky;top:0;z-index:5;background:white;box-shadow:0 3px 14px #18274414;padding:12px max(12px,calc((100vw - 920px)/2))}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:22px;margin:0 0 8px}.summary{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.totals{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.total{font-size:25px;font-weight:800;white-space:nowrap}.muted{color:#66738b;font-size:13px}
+.contractor-note-trigger{border:0;background:none;color:#53647e;font-size:14px;padding:3px 0;text-align:left}.contractor-note-trigger span{color:#087bff;margin-left:3px}.wrap{max-width:920px;margin:16px auto;padding:0 12px}.bulk{display:flex;gap:8px;max-width:920px;margin:12px auto 4px;padding:0 12px;align-items:center}.bulk button,.smallbtn,.upload{border:1px solid #cdd8e8;background:#fff;color:#173759;border-radius:7px;padding:8px 11px;font-size:13px}.bulk button:first-child{background:#087bff;color:white;border-color:#087bff}.bulk .icon-reset{width:34px;height:34px;padding:5px;display:inline-flex;align-items:center;justify-content:center}.icon-reset svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.category-section{margin-top:38px}.category-section:first-child{margin-top:16px}.category{font-size:18px;margin:0 0 12px}.category-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;border-bottom:1px solid #dce3ed;background:transparent;color:#14223d;font:inherit;font-weight:750;padding:10px 2px 13px}.category-toggle:focus-visible{outline:2px solid #087bff;outline-offset:3px}.category-items{padding-top:2px}
+.item{background:white;border:1px solid #e4e9f2;border-radius:9px;padding:10px 12px;margin:11px 0}.item.item-aannemer{background:#edf5ff;border-color:#d6e8ff}.item.item-zelf{background:#fff0f7;border-color:#f9dbe9}.item.item-niet{background:#f0f1f3;border-color:#e0e3e8}.itemhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.title{font-size:15px;font-weight:700;min-width:0}.choices{display:flex;border:1px solid #d7dfeb;border-radius:8px;overflow:hidden;flex-shrink:0}.choices button{background:white;border:0;color:#26344b;padding:10px 8px;font-size:12px;white-space:nowrap}.choices button+button{border-left:1px solid #d7dfeb}.choices .aannemer{background:#087bff;color:white}.choices .zelf{background:#f6a0c6;color:#42203b}.choices .niet{background:#7d8796;color:white}.subrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:13px}.prices{display:flex;gap:14px;flex-wrap:wrap}.prices b{font-size:14px}.detailsbtn{border:0;background:none;color:#2e4d75;padding:4px;font-size:13px}.scope{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f0f5fc;border-radius:7px;padding:10px;margin-top:9px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.scope strong{display:block;margin-bottom:4px}.actions{display:flex;justify-content:flex-end;margin:20px 0}.status{font-size:13px;margin:6px 0;color:#49617d}
+#login{max-width:420px;margin:65px auto;padding:24px;background:white;border-radius:12px}#login input{width:100%;padding:12px;margin:12px 0;border:1px solid #cbd5e1;border-radius:7px}.note-overlay{position:fixed;inset:0;z-index:1000;background:rgba(13,25,45,.58);display:flex;align-items:center;justify-content:center;padding:16px}.contractor-note-panel{width:min(100%,560px);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border:1px solid #cdd8e8;border-radius:10px;box-shadow:0 16px 50px #0d192d55;padding:20px}.contractor-note-head,.contractor-note-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}.contractor-note-head button{border:0;background:none;font-size:19px}#contractor-note-text{width:100%;min-height:150px;margin:12px 0;padding:10px;border:1px solid #bfcbdc;border-radius:7px;resize:vertical}.contractor-note-actions button{background:#087bff;border:0;color:#fff;padding:9px 15px;border-radius:7px}#contractor-note-status{font-size:12px;color:#56657d}body.note-modal-open{overflow:hidden}
+@media(max-width:470px){.sticky{padding:10px 12px}.top{display:block}.total{font-size:23px}.title{font-size:14px;max-width:42%}.choices button{font-size:10px;padding:9px 5px}.prices,.detailsbtn{font-size:12px}.scope{font-size:13px;gap:8px}.item{padding:9px 8px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script src="config.js?v=11" defer></script>
+<script src="app.js?v=11" defer></script>
+<script src="notes-fix.js?v=10" defer></script>
 </head>
 <body>
-  <section id="login" class="hidden">
-    <h2>Inloggen</h2>
-    <p>Ontvang een inloglink per e-mail.</p>
-    <form id="loginform"><input id="email" type="email" placeholder="E-mailadres" required><button class="upload" type="submit">Stuur inloglink</button></form>
-    <p id="loginstatus" role="status"></p>
-  </section>
-  <div id="app" class="hidden">
-    <header class="sticky">
-      <div class="top"><h1>Zolderverbouwing</h1>
-        <div class="summary"><div class="totals">
-          <div><button type="button" class="contractor-note-trigger" data-contractor-note="d" aria-label="Notitie Dunselman openen">Dunselman <span aria-hidden="true">✎</span></button><div id="total-d" class="total">€ 0,00</div></div>
-          <div><button type="button" class="contractor-note-trigger" data-contractor-note="h" aria-label="Notitie Hertzinger openen">Hertzinger <span aria-hidden="true">✎</span></button><div id="total-h" class="total">€ 0,00</div></div>
-          <div class="muted" style="width:100%">Alleen onderdelen met ‘Aannemer’</div>
-        </div></div>
-      </div>
-    </header>
-    <div id="contractor-note-overlay" class="note-overlay hidden">
-      <section id="contractor-note-panel" class="contractor-note-panel" role="dialog" aria-modal="true" aria-labelledby="contractor-note-title">
-        <div class="contractor-note-head"><strong id="contractor-note-title">Aannemernotitie</strong><button id="close-contractor-note" type="button" aria-label="Sluiten">✕</button></div>
-        <textarea id="contractor-note-text" rows="5" maxlength="5000" placeholder="Schrijf hier je notitie..."></textarea>
-        <div class="contractor-note-actions"><span id="contractor-note-status" role="status"></span><button id="save-contractor-note" type="button">Opslaan</button></div>
-      </section>
-    </div>
-    <div class="bulk">
-      <button id="all-contractor" type="button">Alles Aannemer</button>
-      <button id="reset-choices" class="icon-reset" type="button" title="Reset alle keuzes" aria-label="Reset alle keuzes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4"/><path d="M3 4v7h7"/></svg></button>
-      <button id="logout" class="smallbtn" type="button">Uitloggen</button>
-    </div>
-    <main class="wrap">
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-      <div id="list"></div>
-      <div class="actions"><label class="upload">Nieuwe Excel uploaden <input id="upload" type="file" accept=".xlsx" hidden></label></div>
-    </main>
-  </div>
+<section id="login" class="hidden"><h2>Inloggen</h2><p>Ontvang een inloglink per e-mail.</p><form id="loginform"><input id="email" type="email" placeholder="E-mailadres" required><button class="upload" type="submit">Stuur inloglink</button></form><p id="loginstatus" role="status"></p></section>
+<div id="app" class="hidden">
+<header class="sticky"><div class="top"><h1>Zolderverbouwing</h1><div class="summary"><div class="totals"><div><button type="button" class="contractor-note-trigger" data-contractor-note="d" aria-label="Notitie Dunselman openen">Dunselman <span aria-hidden="true">✎</span></button><div id="total-d" class="total">€ 0,00</div></div><div><button type="button" class="contractor-note-trigger" data-contractor-note="h" aria-label="Notitie Hertzinger openen">Hertzinger <span aria-hidden="true">✎</span></button><div id="total-h" class="total">€ 0,00</div></div><div class="muted" style="width:100%">Alleen onderdelen met ‘Aannemer’</div></div></div></div></header>
+<div id="contractor-note-overlay" class="note-overlay hidden"><section id="contractor-note-panel" class="contractor-note-panel" role="dialog" aria-modal="true" aria-labelledby="contractor-note-title"><div class="contractor-note-head"><strong id="contractor-note-title">Aannemernotitie</strong><button id="close-contractor-note" type="button" aria-label="Sluiten">✕</button></div><textarea id="contractor-note-text" rows="5" maxlength="5000" placeholder="Schrijf hier je notitie..."></textarea><div class="contractor-note-actions"><span id="contractor-note-status" role="status"></span><button id="save-contractor-note" type="button">Opslaan</button></div></section></div>
+<div class="bulk"><button id="all-contractor" type="button">Alles Aannemer</button><button id="reset-choices" class="icon-reset" type="button" title="Reset alle keuzes" aria-label="Reset alle keuzes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4"/><path d="M3 4v7h7"/></svg></button><button id="logout" class="smallbtn" type="button">Uitloggen</button></div>
+<main class="wrap"><div id="status" class="status" role="status" aria-live="polite"></div><div id="list"></div><div class="actions"><label class="upload">Nieuwe Excel uploaden <input id="upload" type="file" accept=".xlsx" hidden></label></div></main>
+</div>
 </body>
 </html>
